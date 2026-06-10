@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Zotero Extractor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Zotero Extractor</p>
+          <h1>Bibliotecas Zotero y Markdown en una sola interfaz</h1>
+          <p class="lede">Explora bibliotecas, copia adjuntos y convierte PDFs con progreso en tiempo real.</p>
+        </div>
+        <div class="status-card">
+          <span class="dot"></span>
+          <span>API lista para usar</span>
+        </div>
+      </header>
+
+      <nav class="tabs" aria-label="Secciones">
+        <button class="tab is-active" data-tab="zotero">Zotero Manager</button>
+        <button class="tab" data-tab="converter">Markdown Converter</button>
+      </nav>
+
+      <section class="panel is-active" id="zotero-panel">
+        <div class="grid">
+          <article class="card">
+            <h2>Bibliotecas</h2>
+            <label>
+              Ruta a `zotero.sqlite`
+              <input id="zotero-db" type="text" placeholder="/home/.../Zotero/zotero.sqlite">
+            </label>
+            <button id="load-libraries" class="primary">Cargar bibliotecas</button>
+            <div id="libraries-list" class="listbox" role="listbox" aria-label="Bibliotecas"></div>
+          </article>
+
+          <article class="card">
+            <h2>Items de la colección</h2>
+            <div class="selected-chip" id="selected-library">Ninguna biblioteca seleccionada</div>
+            <div id="attachments-list" class="attachments"></div>
+            <div class="selected-chip">Archivos seleccionados: <strong id="selected-attachments-count">0 de 0</strong></div>
+            <label>
+              Ruta de `storage` de Zotero
+              <input id="storage-dir" type="text" placeholder="/home/.../Zotero/storage">
+            </label>
+            <label>
+              Directorio destino
+              <input id="copy-destination" type="text" placeholder="/ruta/destino">
+            </label>
+            <button id="copy-files" class="primary">Copiar archivos</button>
+            <pre id="copy-output" class="output"></pre>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel" id="converter-panel">
+        <div class="grid">
+          <article class="card">
+            <h2>Analizar PDF</h2>
+            <label>
+              Carpeta fuente
+              <input id="source-dir" type="text" placeholder="/ruta/a/pdfs">
+            </label>
+            <label>
+              Carpeta destino
+              <input id="destination-dir" type="text" placeholder="/ruta/a/mds">
+            </label>
+            <button id="count-pdfs" class="secondary">Analizar</button>
+            <div class="count-pill">Detectados: <strong id="pdf-count">0</strong></div>
+          </article>
+
+          <article class="card">
+            <h2>Procesamiento</h2>
+            <button id="process-pdfs" class="primary">Procesar</button>
+            <div class="progress-wrap" aria-label="Progreso">
+              <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <div class="count-pill">Progreso: <strong id="progress-value">0%</strong></div>
+            <pre id="console" class="output console"></pre>
+          </article>
+        </div>
+      </section>
+    </main>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
